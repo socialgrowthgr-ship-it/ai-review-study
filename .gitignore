@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+# Real study data never belongs in this repository.
+data/private/
+materials/sealed/

@@ -1,0 +1,80 @@
+{
+ "note": "SYNTHETIC DATA. Invented numbers that show the output format. Not a finding.",
+ "complete_reviewers": {
+  "control": 36,
+  "flags": 36
+ },
+ "excluded_reviewers": {
+  "control": [],
+  "flags": []
+ },
+ "block_2_means": {
+  "defects_per_draft": {
+   "control": 1.0034722222222223,
+   "flags": 0.9201388888888888
+  },
+  "introduced_errors_per_draft": {
+   "control": 0.09722222222222222,
+   "flags": 0.12152777777777778
+  },
+  "missed_blind_spots": {
+   "control": 0.375,
+   "flags": 0.625
+  },
+  "seconds_per_draft": {
+   "control": 306.4472222222222,
+   "flags": 350.3548611111111
+  },
+  "clean_drafts_rejected": {
+   "control": 0.1111111111111111,
+   "flags": 0.06944444444444445
+  }
+ },
+ "effects": {
+  "defects_per_draft": {
+   "flags_minus_control": -0.06759930906951939,
+   "ci95": [
+    -0.22380159945735154,
+    0.08860298131831276
+   ],
+   "df": 14
+  },
+  "missed_blind_spots": {
+   "flags_minus_control": 0.25865754331860535,
+   "ci95": [
+    0.14291051214104097,
+    0.3744045744961697
+   ],
+   "df": 14
+  },
+  "seconds_per_draft": {
+   "flags_minus_control": 28.419834727006553,
+   "ci95": [
+    -10.471224935860462,
+    67.31089438987357
+   ],
+   "df": 14
+  },
+  "clean_drafts_rejected": {
+   "flags_minus_control": -0.041420892359790934,
+   "ci95": [
+    -0.15396228043782087,
+    0.071120495718239
+   ],
+   "df": 14
+  }
+ },
+ "sensitivity_defects_per_draft": {
+  "without_baseline_adjustment": -0.08333333333333309,
+  "leave_one_draft_out_range": [
+   -0.08634457639071749,
+   -0.04369928112030881
+  ]
+ },
+ "time_margin_seconds": 30.0,
+ "allowed_statements": {
+  "primary": "no conclusion about defects",
+  "blind_spots": "reviewers missed more of what the tool overlooked",
+  "time": "no conclusion about the time margin"
+ }
+}

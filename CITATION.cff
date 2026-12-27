@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: If you use this protocol or code, please cite it as below.
+type: software
+title: "When a tool flags errors, what do reviewers stop seeing? Study protocol and analysis code"
+abstract: >-
+  Draft protocol, simulation and analysis code for a randomised experiment on how
+  visible error flags affect human review of AI-written marketing drafts. No
+  participants have been recruited and no results are reported.
+authors:
+  - family-names: Kalogeropoulos
+    given-names: Stamatios
+    affiliation: Social Growth
+version: 0.1.0
+date-released: "2026-12-27"
+license: MIT
+repository-code: "https://github.com/socialgrowthgr-ship-it/ai-review-study"
+keywords:
+  - human-AI interaction
+  - automation bias
+  - overreliance
+  - content review
+  - study protocol

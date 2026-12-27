@@ -2,7 +2,7 @@
 
 **Both CSV files in this folder are invented.** `scripts/make_synthetic_data.py` generates them so that the analysis can be tested. They say nothing about real reviewers.
 
-The invented world assumes that marks help with the errors they point at, make overlooked errors harder to notice, and add 20 seconds per draft. The analysis finding such patterns shows only that the code works.
+The invented world assumes that marks help with the errors they point at, make overlooked errors harder to notice, and add about 23 seconds per draft on average (20 at the median). The analysis finding such patterns shows only that the code works.
 
 ## `synthetic_reviews.csv`
 

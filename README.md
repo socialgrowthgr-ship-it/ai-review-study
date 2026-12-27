@@ -2,7 +2,7 @@
 
 A study protocol, with its analysis code, on how people check AI-written marketing drafts.
 
-> **Stage: draft protocol, v0.1.0 (27 December 2026).**
+> **Stage: draft protocol, v0.1.1 (27 December 2026).**
 > Nobody has been recruited and no data has been collected, so there are **no results here**. The protocol has not been preregistered and has not had an ethics review. Every number in this repository comes from a simulation or from invented data.
 
 Led by **Stamatios Kalogeropoulos**, founder of [Social Growth](https://socialgrowth.gr).
@@ -36,8 +36,8 @@ The full plan is in [PROTOCOL.md](PROTOCOL.md). A worked example is in [material
 ## How we avoid overclaiming
 
 - **Reviews are not independent of each other.** One reviewer judges many drafts, and many reviewers judge the same draft. The standard errors allow for both.
-- **"No significant difference in time" never becomes "the same time".** In a simulated world where the marks cost 30 extra seconds a draft, a 24-person study would miss that 89% of the time. The code can say that the extra time is below a margin fixed in advance, or that there is no conclusion.
-- **The wording is limited in advance.** `study/analyze.py` returns the only statements the protocol allows.
+- **"No significant difference in time" never becomes "the same time".** In a simulated world where the marks add about 35 seconds a draft on average, a 24-person study would miss that 89% of the time. The code can say that the extra time is below a margin fixed in advance, or that there is no conclusion.
+- **The wording is limited in advance.** `study/analyze.py` returns the only statements the protocol allows. One rule, on reviewers who drop out, must be checked by hand, and the output says so.
 
 ## How many reviewers it needs
 
@@ -49,7 +49,7 @@ You need Python 3.12 or later.
 
 ```sh
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests      # 15 tests
+python -m unittest discover -s tests      # 18 tests
 python scripts/make_synthetic_data.py     # rebuilds data/synthetic_*.csv
 python scripts/analyze.py                 # analyses the invented data
 python scripts/power.py                   # rebuilds results/, under a minute

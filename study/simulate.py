@@ -17,7 +17,11 @@ TO_DRAFT = np.eye(DRAFTS_PER_SET)[ERROR_DRAFT]  # errors x drafts
 
 @dataclass(frozen=True)
 class World:
-    """Probabilities are for an average reviewer on an average error or clean draft."""
+    """Probabilities are for an average reviewer on an average error or clean draft.
+
+    Times are medians. Simulated times are skewed, so their means are higher by
+    ``mean_time_factor``. The analysis and the time margin use means.
+    """
     miss_control: float = 0.45
     miss_flagged: float = 0.45        # flags arm, errors the tool points at
     miss_blind_spot: float = 0.45     # flags arm, errors the tool overlooks
@@ -25,8 +29,8 @@ class World:
     introduced_flags: float = 0.10
     reject_clean_control: float = 0.10
     reject_clean_flags: float = 0.10
-    seconds: float = 300.0
-    extra_seconds: float = 0.0        # flags arm, per draft
+    seconds: float = 300.0            # median, per draft
+    extra_seconds: float = 0.0        # flags arm, added to the median, per draft
     sd_reviewer: float = 0.5          # logit scale
     sd_reviewer_arm: float = 0.3
     sd_error: float = 0.8
@@ -35,6 +39,16 @@ class World:
     sd_time_reviewer_block: float = 0.12
     sd_time_draft: float = 0.30
     sd_time_noise: float = 0.35
+
+    @property
+    def mean_time_factor(self) -> float:
+        """Mean of the log-normal time multiplier, whose median is 1."""
+        sds = (self.sd_time_reviewer, self.sd_time_reviewer_block, self.sd_time_draft, self.sd_time_noise)
+        return float(np.exp(sum(s * s for s in sds) / 2))
+
+    @property
+    def mean_extra_seconds(self) -> float:
+        return self.extra_seconds * self.mean_time_factor
 
 
 def _logit(p):

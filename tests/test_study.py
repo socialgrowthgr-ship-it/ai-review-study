@@ -18,7 +18,7 @@ from study.data import load, synthetic_tables  # noqa: E402
 from study.design import (CELLS, DRAFTS_PER_SET, ERRORS_PER_SET, FLAGGED_PER_SET, MASKS,  # noqa: E402
                           assign, is_flagged)
 from study.estimator import effect  # noqa: E402
-from study.simulate import EVEN, World, operating_characteristics  # noqa: E402
+from study.simulate import EVEN, World, draw, operating_characteristics  # noqa: E402
 
 
 def write(rows):
@@ -89,8 +89,20 @@ class Estimator(unittest.TestCase):
         null = operating_characteristics(World(), 72, 4000, 11, 30.0)
         self.assertLess(null["p_fewer_defects"], 0.035)
         self.assertLess(null["p_more_blind_spot_misses"], 0.035)
-        edge = operating_characteristics(World(extra_seconds=30), 72, 4000, 12, 30.0)
+        at_margin = World(extra_seconds=30 / World().mean_time_factor)
+        self.assertAlmostEqual(at_margin.mean_extra_seconds, 30)
+        edge = operating_characteristics(at_margin, 72, 4000, 12, 30.0)
         self.assertLess(edge["p_time_within_margin"], 0.035)
+
+    def test_extra_seconds_shift_the_median_and_the_mean_shifts_by_more(self):
+        world = World(extra_seconds=30)
+        self.assertAlmostEqual(world.mean_extra_seconds, 35.15, places=2)
+        d = draw(world, list(CELLS) * 6, 4000, np.random.default_rng(3))
+        seconds, flags = d[2]["seconds"], d["flags"]
+        shift = seconds[:, flags].mean() - seconds[:, ~flags].mean()
+        self.assertAlmostEqual(shift, world.mean_extra_seconds, delta=2)
+        shift = np.median(seconds[:, flags]) - np.median(seconds[:, ~flags])
+        self.assertAlmostEqual(shift, 30, delta=2)
 
     def test_not_significant_is_not_equal_time(self):
         slow = operating_characteristics(World(extra_seconds=30), 24, 2000, 13, 30.0)
@@ -127,6 +139,11 @@ class Data(unittest.TestCase):
         self.assertEqual(out["excluded_reviewers"][reviews[0]["arm"]], ["R001"])
         self.assertEqual(sum(out["complete_reviewers"].values()), 71)
 
+    def test_output_says_the_attrition_rule_is_manual(self):
+        note = self.run_on(self.reviews, self.marks)["manual_check_before_reporting"]
+        self.assertIn("Not checked by this code", note)
+        self.assertIn("more than 10%", note)
+
     def test_wrongful_rejection_counts_only_clean_drafts(self):
         reviews = copy.deepcopy(self.reviews)
         for r in reviews:
@@ -157,6 +174,10 @@ class Data(unittest.TestCase):
 
 
 class Published(unittest.TestCase):
+    def test_power_table_reports_mean_extra_time(self):
+        power = json.loads((ROOT / "results/power.json").read_text(encoding="utf-8"))
+        self.assertEqual([v["mean"] for v in power["assumed_extra_seconds"].values()], [0.0, 23.43, 0.0, 35.15])
+
     def test_only_synthetic_data_is_in_the_repository(self):
         names = {p.name for p in ROOT.rglob("*.csv")}
         self.assertEqual(names, {"synthetic_reviews.csv", "synthetic_errors.csv"})

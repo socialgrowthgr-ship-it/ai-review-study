@@ -7,12 +7,15 @@ Each column is the share of simulated studies that would report:
 
 - **Fewer defects:** the interval for defects per draft lies below zero.
 - **Worse blind spots:** reviewers missed more of the errors the tool overlooked.
-- **Time within margin:** the whole interval lies below 30 extra seconds a draft.
+- **Time within margin:** the whole interval lies below 30 extra seconds a draft on average.
 - **Time "not significant":** the interval includes zero. This is not evidence of equal time.
+
+Simulated times are skewed, so an increase in the mean is larger than the same increase in the
+median. The analysis compares means, so each scenario states its mean increase first.
 
 ## A. Flags help
 
-Average defects left per draft in this world: 1.13 without flags, 0.87 with flags.
+Average defects left per draft in this world: 1.13 without flags, 0.87 with flags. Extra time with flags: none.
 
 | Reviewers | Fewer defects | Worse blind spots | Time within margin | Time "not significant" |
 |---:|---:|---:|---:|---:|
@@ -25,7 +28,7 @@ Average defects left per draft in this world: 1.13 without flags, 0.87 with flag
 
 ## B. Flags help, but blind spots get worse
 
-Average defects left per draft in this world: 1.13 without flags, 0.98 with flags.
+Average defects left per draft in this world: 1.13 without flags, 0.98 with flags. Extra time with flags: 23.4 seconds a draft on average (20 at the median).
 
 | Reviewers | Fewer defects | Worse blind spots | Time within margin | Time "not significant" |
 |---:|---:|---:|---:|---:|
@@ -38,7 +41,7 @@ Average defects left per draft in this world: 1.13 without flags, 0.98 with flag
 
 ## C. Flags change nothing
 
-Average defects left per draft in this world: 1.13 without flags, 1.13 with flags.
+Average defects left per draft in this world: 1.13 without flags, 1.13 with flags. Extra time with flags: none.
 
 | Reviewers | Fewer defects | Worse blind spots | Time within margin | Time "not significant" |
 |---:|---:|---:|---:|---:|
@@ -49,9 +52,9 @@ Average defects left per draft in this world: 1.13 without flags, 1.13 with flag
 | 96 | 2% | 2% | 33% | 97% |
 | 120 | 2% | 2% | 38% | 97% |
 
-## D. Flags change nothing and cost 30 seconds a draft
+## D. Flags change no errors but add about 35 seconds a draft on average
 
-Average defects left per draft in this world: 1.13 without flags, 1.13 with flags.
+Average defects left per draft in this world: 1.13 without flags, 1.13 with flags. Extra time with flags: 35.2 seconds a draft on average (30 at the median).
 
 | Reviewers | Fewer defects | Worse blind spots | Time within margin | Time "not significant" |
 |---:|---:|---:|---:|---:|

@@ -11,14 +11,17 @@ WORLDS = {
     "B. Flags help, but blind spots get worse": World(miss_flagged=0.20, miss_blind_spot=0.65,
                                                      introduced_flags=0.15, extra_seconds=20),
     "C. Flags change nothing": World(),
-    "D. Flags change nothing and cost 30 seconds a draft": World(extra_seconds=30),
+    "D. Flags change no errors but add about 35 seconds a draft on average": World(extra_seconds=30),
 }
 
 table = {name: [operating_characteristics(w, n, SIMS, SEED + n, MARGIN) for n in SIZES]
          for name, w in WORLDS.items()}
 (ROOT / "results/power.json").write_text(json.dumps(
     {"note": "Simulations of assumed worlds. No participant data.", "simulations_per_cell": SIMS,
-     "seed": SEED, "time_margin_seconds": MARGIN, "scenarios": table}, indent=1) + "\n", encoding="utf-8")
+     "seed": SEED, "time_margin_seconds": MARGIN,
+     "assumed_extra_seconds": {name: {"median": w.extra_seconds, "mean": round(w.mean_extra_seconds, 2)}
+                               for name, w in WORLDS.items()},
+     "scenarios": table}, indent=1) + "\n", encoding="utf-8")
 
 
 def pct(x):
@@ -31,13 +34,17 @@ lines = ["# What different sample sizes can show", "",
          "Each column is the share of simulated studies that would report:", "",
          "- **Fewer defects:** the interval for defects per draft lies below zero.",
          "- **Worse blind spots:** reviewers missed more of the errors the tool overlooked.",
-         f"- **Time within margin:** the whole interval lies below {MARGIN:.0f} extra seconds a draft.",
-         "- **Time \"not significant\":** the interval includes zero. This is not evidence of equal time.", ""]
+         f"- **Time within margin:** the whole interval lies below {MARGIN:.0f} extra seconds a draft on average.",
+         "- **Time \"not significant\":** the interval includes zero. This is not evidence of equal time.", "",
+         "Simulated times are skewed, so an increase in the mean is larger than the same increase in the",
+         "median. The analysis compares means, so each scenario states its mean increase first.", ""]
 for name, rows in table.items():
-    last = rows[-1]
+    last, w = rows[-1], WORLDS[name]
+    extra = (f"Extra time with flags: {w.mean_extra_seconds:.1f} seconds a draft on average "
+             f"({w.extra_seconds:.0f} at the median)." if w.extra_seconds else "Extra time with flags: none.")
     lines += [f"## {name}", "",
               f"Average defects left per draft in this world: {last['defects_control']:.2f} without flags, "
-              f"{last['defects_flags']:.2f} with flags.", "",
+              f"{last['defects_flags']:.2f} with flags. {extra}", "",
               "| Reviewers | Fewer defects | Worse blind spots | Time within margin | Time \"not significant\" |",
               "|---:|---:|---:|---:|---:|"]
     lines += [f"| {r['reviewers']} | {pct(r['p_fewer_defects'])} | {pct(r['p_more_blind_spot_misses'])} | "

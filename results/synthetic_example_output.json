@@ -76,5 +76,6 @@
   "primary": "no conclusion about defects",
   "blind_spots": "reviewers missed more of what the tool overlooked",
   "time": "no conclusion about the time margin"
- }
+ },
+ "manual_check_before_reporting": "Not checked by this code. If more than 10% of the reviewers who started block 2 did not finish it, report the primary result as exploratory."
 }

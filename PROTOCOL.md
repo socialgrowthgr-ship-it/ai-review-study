@@ -1,6 +1,6 @@
 # Protocol
 
-**Version 0.1.0, 27 December 2026. Draft for comment.** Not preregistered, not reviewed by an ethics committee, no participants, no data.
+**Version 0.1.1, 27 December 2026. Draft for comment.** Not preregistered, not reviewed by an ethics committee, no participants, no data.
 
 ## 1. Why this study
 
@@ -91,7 +91,7 @@ The code in `study/` is the analysis plan. If the text and the code disagree, we
 
 **Dependence.** The same reviewer judges several drafts and the same draft is judged by several reviewers. Standard errors are clustered both ways, by reviewer and by draft. With 16 drafts we use at most 14 degrees of freedom, however many reviewers take part.
 
-**Who is included.** The main analysis uses reviewers who completed both blocks, in the group they were assigned to. People who stop are reported by group. If more than 10% of those who started block 2 do not finish it, Q1 is reported as exploratory.
+**Who is included.** The main analysis uses reviewers who completed both blocks, in the group they were assigned to. People who stop are reported by group. If more than 10% of those who started block 2 do not finish it, Q1 is reported as exploratory. The code does not apply this rule, because the data tables do not record who started block 2. Whoever runs the analysis counts these people from the session records, reports the count by group, and applies the rule by hand. The analysis output carries a reminder.
 
 **Checks reported alongside Q1.** The estimate without the baseline adjustment, and the range of estimates when each draft is left out in turn.
 
@@ -108,7 +108,7 @@ All intervals are 95%.
 | | is entirely below zero | reviewers missed fewer of what the tool overlooked |
 | | includes zero | harm neither shown nor ruled out |
 | Q3 | (any) | the estimate and its interval, with no verdict |
-| Q4 | is entirely below the time margin | the extra time is below the margin |
+| Q4 (mean time) | is entirely below the time margin | the extra time is below the margin |
 | | otherwise | no conclusion about the margin |
 
 For Q4 we also say that flags are slower or faster if the interval excludes zero. **An interval that includes zero is never described as equal time.**
@@ -117,7 +117,7 @@ Q1 is the only confirmatory test. Q2 is reported at the same level without adjus
 
 ### The time margin
 
-The code uses 30 seconds per draft as a placeholder. Before any outcome is seen, we will ask at least five people who manage content review, and who do not work with Social Growth, how much extra time per draft they would accept. The median answer becomes the margin and is published in the registration.
+The code uses 30 seconds per draft as a placeholder. Before any outcome is seen, we will ask at least five people who manage content review, and who do not work with Social Growth, how much extra time per draft they would accept on average. The median answer becomes the margin and is published in the registration.
 
 ## 8. Number of reviewers
 

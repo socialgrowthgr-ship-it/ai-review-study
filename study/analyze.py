@@ -1,4 +1,8 @@
-"""The pre-specified analysis and the wording it is allowed to use."""
+"""The pre-specified analysis and the wording it is allowed to use.
+
+One rule is applied by hand. The tables do not record who started block 2, so the code
+cannot check attrition. See ``ATTRITION_RULE``.
+"""
 from __future__ import annotations
 
 import numpy as np
@@ -6,6 +10,11 @@ import numpy as np
 from .design import DRAFTS_PER_SET
 from .estimator import effect, interval
 from .simulate import EVEN, KIND, TO_DRAFT, outcomes
+
+ATTRITION_RULE = (
+    "Not checked by this code. If more than 10% of the reviewers who started block 2 did not "
+    "finish it, report the primary result as exploratory."
+)
 
 
 def _block_means(d):
@@ -70,5 +79,6 @@ def analyze(d, time_margin_seconds: float):
         "sensitivity_defects_per_draft": _sensitivity(d),
         "time_margin_seconds": time_margin_seconds,
         "allowed_statements": {"primary": primary, "blind_spots": blind, "time": time},
+        "manual_check_before_reporting": ATTRITION_RULE,
     }
 

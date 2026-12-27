@@ -18,6 +18,7 @@ Stamatios Kalogeropoulos set the direction, decided to publish the work and is r
 - The analysis allows for dependence by reviewer and by draft.
 - Errors introduced by reviewers and wrongful rejections of clean drafts are counted.
 - The time margin will come from people who manage reviews. Time is no longer part of the main claim, and a non-significant difference is never read as equal time.
+- An audit of version 0.1.0 found that simulated time increases were labelled as means but were medians. Version 0.1.1 corrects this.
 
 **From Gemini:**
 

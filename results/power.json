@@ -3,6 +3,24 @@
  "simulations_per_cell": 4000,
  "seed": 20261227,
  "time_margin_seconds": 30.0,
+ "assumed_extra_seconds": {
+  "A. Flags help": {
+   "median": 0.0,
+   "mean": 0.0
+  },
+  "B. Flags help, but blind spots get worse": {
+   "median": 20,
+   "mean": 23.43
+  },
+  "C. Flags change nothing": {
+   "median": 0.0,
+   "mean": 0.0
+  },
+  "D. Flags change no errors but add about 35 seconds a draft on average": {
+   "median": 30,
+   "mean": 35.15
+  }
+ },
  "scenarios": {
   "A. Flags help": [
    {
@@ -244,7 +262,7 @@
     "halfwidth_clean_rejected": 0.088
    }
   ],
-  "D. Flags change nothing and cost 30 seconds a draft": [
+  "D. Flags change no errors but add about 35 seconds a draft on average": [
    {
     "reviewers": 24,
     "defects_control": 1.132,

@@ -38,3 +38,5 @@ No client material was used to prepare this repository.
 ChatGPT with coding assistants prepared the measurement audit, reporting code, tests, working note, selective literature review and companion simulation. Claude reviewed the relationship between approval and scoring and raised the need to revisit power. We kept the original primary score and added approval measures separately. ChatGPT 6.3 Astra proposed a held-out test of the value of creator time. Claude developed a trailer example. Gemini in Antigravity suggested exchanging model roles while holding resources fixed. These were design critiques. None counts as an independent human review.
 
 The project is led by Stamatios Kalogeropoulos at Social Growth. The technical note is AI-assisted project documentation. It should not be represented as unaided writing or as a published empirical paper.
+
+ChatGPT prepared the software rehearsal, the worked eight-draft example and its four regression tests. The decisions and all scoring inputs in that exercise were constructed deliberately. They do not represent observations or independent human ratings.

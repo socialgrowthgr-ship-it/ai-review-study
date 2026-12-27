@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (27 December 2026)
+
+- Clarify the original review score. Keep Q1 and all four estimators unchanged. Separate errors in approved work from misses on returns with an exact synthetic audit.
+- Add descriptive approval measures and check pooled block 2 attrition using operator-supplied counts. Require a time margin for custom inputs. Excluded reviewer counts replace codes in the CLI.
+- Add selective related work, four worked interpretations and a separate creative allocation planning simulation. No human data or evidence of product impact.
+
 ## 0.1.1 (27 December 2026)
 
 Correction to the simulated review times, found in an audit by ChatGPT. The simulations themselves are unchanged.

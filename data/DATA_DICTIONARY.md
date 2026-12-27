@@ -36,3 +36,5 @@ One row per reviewer and seeded error.
 | `missed` | 0, 1 | 1 if it was neither corrected nor named as a reason for sending the draft back |
 
 `study/data.py` checks both files and stops at the first inconsistency.
+
+The command-line report reads aggregate starter counts separately. See [REPORTING.md](../REPORTING.md) for definitions, denominators, the attrition gate and simulation assumptions. Score only records from completed reviews. Keep both sets of assigned rows for all enrolled reviewers including non-returners, with incomplete rows marked 0. Keep participant records outside this repository.

@@ -5,12 +5,12 @@ title: "When a tool flags errors, what do reviewers stop seeing? Study protocol 
 abstract: >-
   Draft protocol, simulation and analysis code for a randomised experiment on how
   visible error flags affect human review of AI-written marketing drafts. No
-  participants have been recruited and no results are reported.
+  participants have been recruited. Includes a synthetic measurement audit and a separate simulation of editing-stage assignment.
 authors:
   - family-names: Kalogeropoulos
     given-names: Stamatios
     affiliation: Social Growth
-version: 0.1.1
+version: 0.2.0
 date-released: "2026-12-27"
 license: MIT
 repository-code: "https://github.com/socialgrowthgr-ship-it/ai-review-study"

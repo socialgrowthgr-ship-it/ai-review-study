@@ -5,8 +5,8 @@
   "flags": 36
  },
  "excluded_reviewers": {
-  "control": [],
-  "flags": []
+  "control": 0,
+  "flags": 0
  },
  "block_2_means": {
   "defects_per_draft": {
@@ -77,5 +77,46 @@
   "blind_spots": "reviewers missed more of what the tool overlooked",
   "time": "no conclusion about the time margin"
  },
- "manual_check_before_reporting": "Not checked by this code. If more than 10% of the reviewers who started block 2 did not finish it, report the primary result as exploratory."
+ "descriptive_approvals": {
+  "control": {
+   "assigned": 288,
+   "approved": 257,
+   "defective_approvals": 158,
+   "approved_errors": 262,
+   "held_misses": 27,
+   "q1_total": 289,
+   "approved_per_assigned_draft": 0.8923611111111112,
+   "defective_approvals_per_assigned_draft": 0.5486111111111112,
+   "approved_errors_per_assigned_draft": 0.9097222222222222
+  },
+  "flags": {
+   "assigned": 288,
+   "approved": 247,
+   "defective_approvals": 143,
+   "approved_errors": 221,
+   "held_misses": 44,
+   "q1_total": 265,
+   "approved_per_assigned_draft": 0.8576388888888888,
+   "defective_approvals_per_assigned_draft": 0.4965277777777778,
+   "approved_errors_per_assigned_draft": 0.7673611111111112
+  }
+ },
+ "attrition": {
+  "by_arm": {
+   "control": {
+    "started": 36,
+    "finished": 36,
+    "lost": 0,
+    "fraction_lost": 0.0
+   },
+   "flags": {
+    "started": 36,
+    "finished": 36,
+    "lost": 0,
+    "fraction_lost": 0.0
+   }
+  },
+  "pooled_fraction_lost": 0.0,
+  "status": "within_threshold"
+ }
 }

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import csv
+import math
+import re
 from collections import defaultdict
 
 import numpy as np
@@ -41,7 +43,14 @@ def load(reviews_path, errors_path):
     marks = _read(errors_path, ERROR_FIELDS)
     people: dict[str, dict] = {}
     rows: dict[tuple, dict] = {}
+    positions = set()
     for i, r in enumerate(reviews, start=2):
+        if not r["reviewer_id"].strip() or not re.fullmatch(r"S[12]-D[1-8]", r["draft_id"]):
+            _fail(i, "missing reviewer or invalid draft")
+        pos = (r["reviewer_id"], r["block"], r["position"])
+        if pos in positions or r["position"] not in {str(j + 1) for j in range(DRAFTS_PER_SET)}:
+            _fail(i, "duplicate or invalid position")
+        positions.add(pos)
         who = (r["arm"], r["mask"])
         if r["arm"] not in ARMS or r["mask"] not in {str(m) for m in range(MASKS)}:
             _fail(i, "unknown arm or mask")
@@ -63,7 +72,7 @@ def load(reviews_path, errors_path):
         if r["completed"] not in ("0", "1"):
             _fail(i, "completed must be 0 or 1")
         if r["completed"] == "1":
-            if not float(r["active_seconds"]) > 0:
+            if not math.isfinite(float(r["active_seconds"])) or not float(r["active_seconds"]) > 0:
                 _fail(i, "active_seconds must be positive")
             if r["decision"] not in ("approve", "send_back"):
                 _fail(i, "decision must be approve or send_back")

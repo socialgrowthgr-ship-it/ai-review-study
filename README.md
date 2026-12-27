@@ -13,7 +13,7 @@ An AI tool writes a draft and a person approves it. To help that person, a secon
 
 **A concrete example.** The price and the date are wrong. I spot the price. If I send the post back and name only the price, I miss one error. If I correct the price and approve the wrong date, I still miss one. Only the second decision passes a wrong date through approval.
 
-[Reproduce the eight-draft example](DRY_RUN.md) · [Read the measurement audit](audit/) · [Interpret all four questions](REPORTING.md) · [Earlier studies](RELATED_WORK.md) · [Try a review](https://socialgrowthgr-ship-it.github.io/socialgrowthgr-ship-it/) · [Follow-up on creative work](trailer/)
+[Reproduce the eight-draft example](DRY_RUN.md) · [Read the measurement audit](audit/) · [Technical report SG-TR-2026-01 (DOI)](https://doi.org/10.5281/zenodo.25691583) · [Interpret all four questions](REPORTING.md) · [Earlier studies](RELATED_WORK.md) · [Try a review](https://socialgrowthgr-ship-it.github.io/socialgrowthgr-ship-it/) · [Follow-up on creative work](trailer/)
 
 We ask four questions about how people review each assigned draft:
 

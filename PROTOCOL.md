@@ -1,6 +1,6 @@
 # Protocol
 
-**Version 0.1.1, 27 December 2026. Draft for comment.** Not preregistered, not reviewed by an ethics committee, no participants, no data.
+**Version 0.2.0, 27 December 2026. Draft for comment.** Not preregistered, not reviewed by an ethics committee, no participants, no data.
 
 ## 1. Why this study
 
@@ -11,13 +11,13 @@ People often check AI output with the help of another automated signal. Two find
 
 Highlighting can help. It has helped people notice errors in answers from AI search [3], and marking the code most likely to need editing helped programmers work faster [4]. Prompts that make people think first can reduce overreliance [5]. AI writing help can also save time on professional writing tasks [6].
 
-Our contribution would be to measure three things together, on text that the reviewer edits and approves: the errors left in the final version, the attention lost on errors the tool did not mark, and the time taken.
+Our contribution would be to measure three things together, on text that the reviewer edits and approves: missed and introduced errors across all assigned drafts, misses on unmarked problems and time. We also distinguish what passes approval from what a reviewer misses on a returned draft. See [earlier studies and competing explanations](RELATED_WORK.md).
 
 ## 2. Questions
 
 | | Question | Role |
 |---|---|---|
-| Q1 | Do visible marks change the number of defects per finished draft? | Primary |
+| Q1 | Do visible marks change the review score per assigned draft? | Primary |
 | Q2 | Do reviewers miss more of the errors that the tool overlooked? | Key secondary |
 | Q3 | Do visible marks change how often clean drafts are sent back? | Secondary, estimate only |
 | Q4 | How much time do visible marks add or save per draft? | Secondary, estimate and margin |
@@ -76,24 +76,26 @@ For each draft the reviewer sees the brief and the draft, and can edit the text.
 
 Definitions and scoring rules are in [ERROR_CODEBOOK.md](ERROR_CODEBOOK.md). All outcomes compare the groups in block 2.
 
-- **Defects per draft (primary):** seeded errors missed, plus new errors the reviewer introduced, divided by eight drafts.
+- **Defects per draft (primary):** seeded errors neither fixed nor correctly identified on return, plus new errors introduced on approved drafts, divided by all eight assigned drafts. A missed error counts even when the draft was returned.
 - **Missed overlooked errors:** the share of the six errors hidden by the reviewer's version of the marks that the reviewer missed.
 - **Clean drafts rejected:** the share of the two clean drafts that were sent back.
 - **Seconds per draft:** the average active time.
 
 Two people who do not know the reviewer's group score every draft independently.
 
+**Approval measures (descriptive).** Report approved drafts, approvals with any error and errors on approved drafts, each per assigned draft of a complete reviewer. Show raw counts too. These reflect decisions in the experiment. No text is actually published. See [the measurement audit](audit/) and [reporting guide](REPORTING.md).
+
 ## 7. Analysis
 
 The code in `study/` is the analysis plan. If the text and the code disagree, we correct both before registration and record the change.
 
-**Model.** For each outcome we estimate the difference between groups in block 2, adjusted for the draft set and for the reviewer's own block 1 level.
+**Model.** For each outcome we estimate the difference between groups in block 2, adjusted for the draft set and a reviewer-level baseline covariate. Q1 and Q3 use baseline defects per draft, Q2 uses the baseline miss rate across all seeded errors, and Q4 uses baseline mean active seconds.
 
 **Dependence.** The same reviewer judges several drafts and the same draft is judged by several reviewers. Standard errors are clustered both ways, by reviewer and by draft. With 16 drafts we use at most 14 degrees of freedom, however many reviewers take part.
 
-**Who is included.** The main analysis uses reviewers who completed both blocks, in the group they were assigned to. People who stop are reported by group. If more than 10% of those who started block 2 do not finish it, Q1 is reported as exploratory. The code does not apply this rule, because the data tables do not record who started block 2. Whoever runs the analysis counts these people from the session records, reports the count by group, and applies the rule by hand. The analysis output carries a reminder.
+**Who is included.** The main analysis uses reviewers who completed both blocks, in the group they were assigned to. People who stop are reported by group. If more than 10% of those who started block 2 do not finish it, Q1 is reported as exploratory. Count starters from session records by arm. The command-line report applies the pooled rule from those counts and withholds the primary verdict if neither is supplied for custom data. The core estimator alone still requires a manual check. Report non-return before block 2 and losses by arm even below the threshold.
 
-**Checks reported alongside Q1.** The estimate without the baseline adjustment, and the range of estimates when each draft is left out in turn.
+**Checks reported alongside Q1.** The estimate without the baseline adjustment, and the range when each individual block 2 item contribution is set to zero in turn, retaining the original denominator and baseline. This is a fixed-denominator influence check.
 
 ### What we may say
 
@@ -121,13 +123,13 @@ The code uses 30 seconds per draft as a placeholder. Before any outcome is seen,
 
 ## 8. Number of reviewers
 
-The target is **72 reviewers who complete both blocks**, 36 per group. In our simulations this gives:
+The provisional target is **72 reviewers who complete both blocks**, 36 per group. In our simulations this gives:
 
 - about 81% power for Q1 if marks reduce defects from 1.13 to 0.87 per draft;
 - about 85% power for Q2 if the miss rate on overlooked errors rises from 45% to 65%;
 - about 24% power to show that the extra time is below 30 seconds, even if there is no extra time at all.
 
-So this study can inform Q1 and Q2, and will probably not settle Q4. These figures rest on assumed values. After the pilot we will update the assumptions about variation, without comparing the groups, and fix the final number before registration. It must be a multiple of 12. Full tables are in [results/POWER.md](results/POWER.md).
+These estimates concern different scenarios. In scenario B the simulated probability of detecting the smaller Q1 reduction is 36%. No calculation here establishes adequate power for approval measures. Before registration we must revisit the joint simulation of decisions and introduced errors as described in [REPORTING.md](REPORTING.md). These figures rest on assumed values. After the pilot we will update the assumptions about variation, without comparing the groups, and fix the final number before registration. It must be a multiple of 12. Full tables are in [results/POWER.md](results/POWER.md).
 
 ## 9. Before the study can start
 
